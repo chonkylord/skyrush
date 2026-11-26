@@ -44,6 +44,21 @@ export function ensureSchema() {
         PRIMARY KEY (user_id, track_id)
       )`,
       sql`CREATE INDEX IF NOT EXISTS best_times_track_idx ON best_times (track_id, time_s)`,
+      sql`CREATE TABLE IF NOT EXISTS custom_maps (
+        id          TEXT PRIMARY KEY,
+        user_id     BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        slot        SMALLINT NOT NULL CHECK (slot IN (1, 2)),
+        name        TEXT NOT NULL,
+        difficulty  TEXT NOT NULL DEFAULT 'Medium',
+        published   BOOLEAN NOT NULL DEFAULT false,
+        verified    BOOLEAN NOT NULL DEFAULT false,
+        data        JSONB NOT NULL,
+        plays       INTEGER NOT NULL DEFAULT 0,
+        created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+        updated_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+        UNIQUE (user_id, slot)
+      )`,
+      sql`CREATE INDEX IF NOT EXISTS custom_maps_published_idx ON custom_maps (published, updated_at DESC)`,
 
     ]).catch((err) => {
       _schema = null; // retry on the next request

@@ -471,7 +471,7 @@ function buildUI() {
   });
 
   banner = Object.assign(document.createElement('div'), { id: 'mp-invites' });
-  const tracks = document.getElementById('tracks');
+  const tracks = document.getElementById('tracks-panel') || document.getElementById('tracks');
   tracks.parentNode.insertBefore(banner, tracks);
 
   overlay = Object.assign(document.createElement('div'), { id: 'mp', className: 'screen hidden' });

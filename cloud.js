@@ -133,7 +133,7 @@ function buildUI() {
   barBtn = el('button', { type: 'button', className: 'acct-btn' });
   bar = el('div', { id: 'account', className: 'account' }, barText, barBtn);
   barBtn.addEventListener('click', () => (user ? signOut() : openAuth('login', barBtn)));
-  const tracks = document.getElementById('tracks');
+  const tracks = document.getElementById('tracks-panel') || document.getElementById('tracks');
   tracks.parentNode.insertBefore(bar, tracks);
 
   // Line on the finish screen.
